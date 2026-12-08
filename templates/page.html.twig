@@ -12,23 +12,15 @@
 		{% endblock %}
 
 		{% block main_content %}
-			{% set main_content %}
-				{{ page.content|children }}
-			{% endset %}
-			{% set sidebar %}
-				{{ page.sidebar|children }}
-			{% endset %}
-			{% if main_content|striptags|trim is not empty %}
-				{% if sidebar|striptags|trim is not empty %}
-					{% include 'molecules-slab-1x2' with {
-						main: main_content,
-						aside: sidebar
-					} %}
-				{% else %}
-					{% block content_column %}
-						{{ page.content }}
-					{% endblock %}
-				{% endif %}
+			{% if page.sidebar|children is not empty %}
+				{% include 'molecules-slab-1x2' with {
+					main: page.content|children,
+					aside: page.sidebar|children
+				} %}
+			{% else %}
+				{% block content_column %}
+					{{ page.content }}
+				{% endblock %}
 			{% endif %}
 		{% endblock %}
 
