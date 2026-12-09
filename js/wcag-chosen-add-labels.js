@@ -8,7 +8,7 @@
   Drupal.behaviors.wcagChosenAddLabels = {
     attach: function (context, settings) {
       once('wcagChosenAddLabels', '.js-form-item.js-form-type-select', context).forEach(function (element) {
-        let inputLabel = $.trim($(element).find('label').text());
+        let inputLabel = $(element).find('label').text().trim();
         if (!inputLabel) {
           inputLabel = Drupal.t('Search');
         }

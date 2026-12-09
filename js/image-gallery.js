@@ -79,8 +79,12 @@ var image_gallery = function image_gallery() {
 
   // Initialize Magnific Popup
   $gallery.magnificPopup({
-    delegate: '.image-gallery__popup-launcher', // Ensure correct event delegation
+    delegate: '.image-gallery__popup-launcher',
     type: 'image',
+
+    // Preserve Drupal-rendered HTML in gallery captions.
+    allowHTMLInTemplate: true,
+
     gallery: {
       enabled: true,
     },
@@ -90,7 +94,7 @@ var image_gallery = function image_gallery() {
       tError: '<a href="%url%">The image #%curr%</a> could not be loaded.',
       verticalFit: false,
       titleSrc: function titleSrc(item) {
-        return item.title || ''; // Ensure the title is returned, even if empty
+        return item.title || '';
       },
     },
     callbacks: {
@@ -99,8 +103,8 @@ var image_gallery = function image_gallery() {
         var index = $(this.st.el).index('.image-gallery__popup-launcher');
 
         // Dynamically set the items and the starting index for Magnific Popup
-        this.items = items; // Set the items array
-        this.index = index; // Set the index of the clicked element
+        this.items = items;
+        this.index = index;
       }
     },
     iframe: {
